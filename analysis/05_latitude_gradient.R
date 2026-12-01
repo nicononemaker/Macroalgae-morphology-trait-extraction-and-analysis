@@ -58,7 +58,7 @@ print(tab, row.names = FALSE)
 
 # Figure: |latitude| vs PC1, PC2, frond length, max width ------------------------
 # points colored by realm (same palette as Fig 4); OLS line; label = equation + R2.
-# Logged traits are plotted on their analysis scale (natural log), so the equation
+# Logged traits are plotted on their analysis scale (log), so the equation
 # shown is the fitted one.
 suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
 d$realm <- factor(d[[REGION_COLS["realm"]]])
@@ -69,7 +69,7 @@ panel <- function(y, ylab) {
   dd <- d[is.finite(d[[y]]), ]
   m  <- lm(dd[[y]] ~ dd$abs_lat)
   b  <- coef(m)
-  lhs <- if (y %in% TF$traits) "ln(y)" else "y"
+  lhs <- if (y %in% TF$traits) "log(y)" else "y"
   lab <- sprintf("%s = %.3f %s %.4f x\nR² = %.3f", lhs, b[1],
                  if (b[2] < 0) "−" else "+", abs(b[2]), summary(m)$r.squared)
   ggplot(dd, aes(abs_lat, .data[[y]])) +
@@ -79,7 +79,7 @@ panel <- function(y, ylab) {
     annotate("text", x = -Inf, y = Inf, hjust = -0.05, vjust = 1.2, size = 3.2, label = lab) +
     labs(x = "Absolute latitude (°)", y = ylab) + theme_bw(base_size = 11)
 }
-lab_tr <- function(tr, unit) if (tr %in% TF$traits) sprintf("ln %s (%s)", TRAIT_LAB[[tr]], unit) else
+lab_tr <- function(tr, unit) if (tr %in% TF$traits) sprintf("log %s (%s)", TRAIT_LAB[[tr]], unit) else
   sprintf("%s (%s)", TRAIT_LAB[[tr]], unit)
 fig <- panel("PC1", "PC1") + panel("PC2", "PC2") +
   panel("length_frond_mm", lab_tr("length_frond_mm", "mm")) +

@@ -32,9 +32,10 @@ pairwise_heatmap <- function(scale) {
   ord  <- R$levels[order(zone, R$abslat)]                # tropical first, then by |lat|
   n_trop <- sum(R$zone == "Tropical"); nL <- length(ord)
 
-  # lower triangle only (the matrix is symmetric): rows run top-to-bottom in the
-  # same order as the columns, the diagonal is blacked out
-  yl  <- rev(ord)
+  # one triangle only (the matrix is symmetric): rows run bottom-to-top in the
+  # same order as the columns, so tropical x tropical sits bottom-left; the
+  # diagonal is blacked out and column labels sit along the top
+  yl  <- ord
   pw  <- R$pairwise[, c("r1", "r2", "R2", "sig")]
   sym <- rbind(pw, setNames(pw[, c("r2", "r1", "R2", "sig")], names(pw)))
   sym <- sym[match(sym$r1, ord) < match(sym$r2, ord), ]
@@ -54,19 +55,20 @@ pairwise_heatmap <- function(scale) {
     scale_fill_gradient(low = "#E5F5E0", high = "#00441B", na.value = "white",
                         name = expression(R^2), trans = "sqrt") +
     new_scale_fill() +
-    geom_tile(data = strip_x, aes(x = r, y = 0.3, fill = zone), height = 0.4, inherit.aes = FALSE) +
+    geom_tile(data = strip_x, aes(x = r, y = nL + 0.7, fill = zone), height = 0.4, inherit.aes = FALSE) +
     geom_tile(data = strip_y, aes(x = 0.3, y = r, fill = zone), width = 0.4, inherit.aes = FALSE) +
     scale_fill_manual(values = ZONE_COLS, name = "Zone")
   if (n_trop > 0 && n_trop < nL) {   # outline the tropical x temperate block
-    yb <- nL - n_trop + 0.5
-    g <- g + annotate("segment", x = n_trop + 0.5, xend = n_trop + 0.5, y = 0.5, yend = yb,
+    yb <- n_trop + 0.5
+    g <- g + annotate("segment", x = n_trop + 0.5, xend = n_trop + 0.5, y = yb, yend = nL + 0.5,
                       colour = "grey20", linewidth = 0.8) +
       annotate("segment", x = 0.5, xend = n_trop + 0.5, y = yb, yend = yb,
                colour = "grey20", linewidth = 0.8)
   }
-  g + coord_cartesian(clip = "off", xlim = c(0.1, nL + 0.5), ylim = c(0.1, nL + 0.5)) +
+  g + scale_x_discrete(position = "top") +
+    coord_cartesian(clip = "off", xlim = c(0.1, nL + 0.5), ylim = c(0.5, nL + 0.9)) +
     labs(x = NULL, y = NULL) + theme_bw(base_size = 11) +
-    theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 11, colour = "grey10"),
+    theme(axis.text.x = element_text(angle = 45, hjust = 0, vjust = 0, size = 11, colour = "grey10"),
           axis.text.y = element_text(size = 11, colour = "grey10"),
           panel.grid = element_blank(), plot.margin = margin(20, 12, 8, 12))
 }
