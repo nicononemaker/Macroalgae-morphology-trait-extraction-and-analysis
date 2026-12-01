@@ -34,7 +34,7 @@ pairwise_heatmap <- function(scale) {
 
   # one triangle only (the matrix is symmetric): rows run bottom-to-top in the
   # same order as the columns, so tropical x tropical sits bottom-left; the
-  # diagonal is blacked out and column labels sit along the top
+  # diagonal is blacked out
   yl  <- ord
   pw  <- R$pairwise[, c("r1", "r2", "R2", "sig")]
   sym <- rbind(pw, setNames(pw[, c("r2", "r1", "R2", "sig")], names(pw)))
@@ -55,7 +55,7 @@ pairwise_heatmap <- function(scale) {
     scale_fill_gradient(low = "#E5F5E0", high = "#00441B", na.value = "white",
                         name = expression(R^2), trans = "sqrt") +
     new_scale_fill() +
-    geom_tile(data = strip_x, aes(x = r, y = nL + 0.7, fill = zone), height = 0.4, inherit.aes = FALSE) +
+    geom_tile(data = strip_x, aes(x = r, y = 0.3, fill = zone), height = 0.4, inherit.aes = FALSE) +
     geom_tile(data = strip_y, aes(x = 0.3, y = r, fill = zone), width = 0.4, inherit.aes = FALSE) +
     scale_fill_manual(values = ZONE_COLS, name = "Zone")
   if (n_trop > 0 && n_trop < nL) {   # outline the tropical x temperate block
@@ -65,12 +65,15 @@ pairwise_heatmap <- function(scale) {
       annotate("segment", x = 0.5, xend = n_trop + 0.5, y = yb, yend = yb,
                colour = "grey20", linewidth = 0.8)
   }
-  g + scale_x_discrete(position = "top") +
-    coord_cartesian(clip = "off", xlim = c(0.1, nL + 0.5), ylim = c(0.5, nL + 0.9)) +
+  # explicit limits keep every region in order (ggplot otherwise drops a level
+  # that has no cell in the first layer and appends it at the end)
+  g + scale_x_discrete(limits = ord) + scale_y_discrete(limits = yl) +
+    coord_cartesian(clip = "off", xlim = c(0.1, nL + 0.5), ylim = c(0.1, nL + 0.5)) +
     labs(x = NULL, y = NULL) + theme_bw(base_size = 11) +
-    theme(axis.text.x = element_text(angle = 45, hjust = 0, vjust = 0, size = 11, colour = "grey10"),
+    theme(axis.text.x = element_text(angle = 45, hjust = 1, size = 11, colour = "grey10"),
           axis.text.y = element_text(size = 11, colour = "grey10"),
-          panel.grid = element_blank(), plot.margin = margin(20, 12, 8, 12))
+          panel.grid = element_blank(), panel.border = element_blank(),
+          plot.margin = margin(20, 12, 8, 12))
 }
 heat_size <- function(scale) max(7.5, 0.6 * length(read_cache("region", scale)$levels))
 
