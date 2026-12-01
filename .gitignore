@@ -1,0 +1,49 @@
+# Data & pipeline outputs — keep specimen images and results out of the repo
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.csv
+*.txt
+!requirements.txt
+
+# Environmental data & large geo files (download separately — see README)
+*.nc
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+ENVR_DATA_SOURCES/
+AT.P1.Datsets/
+analysis_out/
+
+# Working files that are not part of the code
+logs/
+*.log
+*.docx
+*.xlsx
+Claude outputs/
+_backup*/
+extraction/archive/
+
+# R artifacts
+*.rds
+.Rhistory
+.RData
+.Rproj.user/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
