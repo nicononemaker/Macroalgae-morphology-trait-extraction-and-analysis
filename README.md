@@ -2,7 +2,7 @@
 
 Code for Nonemaker, Khen and Smith, *Global variability in gametophyte morphology of* Asparagopsis taxiformis *is related to biogeography and environmental conditions: an herbarium-based analysis* (submitted to *Botanica Marina*).
 
-The study measured seven frond traits on 2,118 fronds from 800 digitized herbarium specimens of *A. taxiformis* gametophytes and related morphology to biogeographic region (Marine Ecoregions of the World) and eight long-term environmental climatologies.
+The study measured seven frond traits on 2,117 fronds from 799 digitized herbarium specimens of *A. taxiformis* gametophytes and related morphology to biogeographic region (Marine Ecoregions of the World) and eight long-term environmental climatologies.
 
 The repository has two parts:
 
